@@ -34,6 +34,8 @@ export type EssayEntry = {
   series?: string;
   ogImage?: string;
   featuredImage?: string;
+  /** Alt text for the featured image. Omit for a purely decorative image. */
+  featuredImageAlt?: string;
 };
 
 const ESSAYS_DIR = path.join(process.cwd(), "content", "essays");
@@ -150,6 +152,7 @@ function toEntry(
     ogImage: optionalString(data.ogImage),
     featuredImage:
       optionalString(data.featuredImage) ?? FEATURED_IMAGE_MIGRATIONS[slug],
+    featuredImageAlt: optionalString(data.featuredImageAlt),
   };
 }
 

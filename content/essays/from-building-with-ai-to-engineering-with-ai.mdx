@@ -1,0 +1,152 @@
+---
+title: "From Building with AI to Engineering with AI: My Journey Toward Builder Garage"
+slug: "from-building-with-ai-to-engineering-with-ai"
+description: "A personal account of how building BitVoices Network and HindSite with AI agents shaped my approach to AI-assisted software engineering, and how that led to Builder Garage."
+publishedAt: "2026-11-15"
+updatedAt: "2026-11-15"
+status: "published"
+featured: true
+tags:
+  - agentic software engineering
+  - Builder Garage
+  - AI-assisted development
+canonicalUrl:
+syndicated:
+  linkedin:
+  devto:
+  hashnode:
+  medium:
+ogImage: "/images/essays/from-building-with-ai-to-engineering-with-ai.png"
+featuredImage: "/images/essays/featured/from-building-with-ai-to-engineering-with-ai.png"
+featuredImageAlt: "Builder Garage essay cover featuring B Donald Harris in a software engineering workspace, with AI development workflows displayed on monitors."
+---
+
+I've been developing software professionally for more than 20 years, and throughout my career, the quality of what I build has always been important to me. I've worked with different technologies, development practices, and architectural approaches, but the underlying responsibility of building software that is maintainable, reliable, and thoughtfully designed has remained consistent.
+
+Over the past couple of years, AI has introduced some significant changes to how I approach software development. The ability to work with coding agents has made it possible for me to take on projects and move through implementation at a pace that would have been difficult to achieve working independently. At the same time, it has raised questions about how the engineering practices I've developed throughout my career translate into this new way of building.
+
+My exploration of those questions began while developing BitVoices Network, my first large software project built primarily with AI assistance. BitVoices is a substantial application, and in the early stages of development, I was moving through GitHub issues at a remarkable pace. Features were being implemented, the codebase was growing, and I was making progress on ideas that I had wanted to bring to life.
+
+As development continued, I began to recognize that I wasn't paying as much attention to the quality of the generated code as I should have been. I was focused on the functionality being delivered, and although I had expectations about how the software should be engineered, I hadn't established a consistent process for evaluating whether those expectations were being met.
+
+A few experiences brought this concern into sharper focus, particularly some gaps I encountered in the application's security implementation. That prompted me to examine the codebase more thoroughly.
+
+## Taking a Closer Look at the Engineering
+
+I decided to conduct a code audit with the assistance of an AI agent. The audit wasn't limited to identifying security vulnerabilities or defects. I wanted to evaluate the broader engineering practices being applied throughout the application, including architectural consistency, adherence to established design patterns, coding standards, separation of responsibilities, and opportunities to reduce unnecessary duplication.
+
+I was particularly interested in whether the code reflected the principles I would normally apply when developing software myself. Concepts such as DRY (Don't Repeat Yourself), the Single Responsibility Principle, and consistency in architectural patterns were important considerations.
+
+The audit identified several areas that needed attention, and we created GitHub issues to document and address the findings. While this helped improve the application, the experience also raised a larger concern about my development process. I had been relying heavily on the agents to implement functionality without consistently establishing or verifying the engineering expectations under which that work should be performed.
+
+I began exploring how I could incorporate more structure into AI-assisted development without sacrificing the productivity gains that made it so useful in the first place.
+
+One of the approaches I encountered was spec-driven development through GitHub's Spec Kit. It provided a structured way to define requirements and plan implementations before moving into development. I began incorporating it into my work and found value in the approach, particularly in helping establish a clearer understanding of what was being built.
+
+However, as I continued using it, I recognized that specifications alone didn't address all of the concerns I was encountering.
+
+## Developing a Repeatable Way of Working
+
+There were engineering practices I wanted agents to follow consistently, regardless of the feature or issue being implemented. I had expectations around discovery, implementation, architectural decisions, coding standards, and reviewing completed work. These weren't necessarily requirements belonging to an individual feature specification. They were part of how I wanted engineering work to be conducted.
+
+At the time, I hadn't begun using agent skills, and I found myself repeatedly including many of the same instructions in my implementation prompts.
+
+My initial response wasn't to create a collection of prompt templates. Instead, I developed a repeatable way of working that I followed as I moved through development tasks. It was a process that evolved through experience, incorporating practices I found useful while adjusting others that didn't work as expected.
+
+As development accelerated, maintaining that consistency became more difficult. There were occasions when I would move quickly through a task and overlook a step or forget to include an instruction that had become part of my normal workflow. Eventually, I began saving reusable prompts to reduce some of that repetition.
+
+This was happening while the capabilities available for AI-assisted development were also evolving. New models, tools, and approaches were being introduced regularly, and keeping up with those developments while actively building software was challenging.
+
+Agent skills had been available for some time before I began using them. I had heard the term but hadn't investigated it closely because I was occupied with the development practices I was already following. Once I better understood what skills were and how they could be used, I recognized their potential for the work I had been doing.
+
+I began developing skills around discovery, implementation, code review, and adherence to engineering standards. These were areas where I had already established expectations and repeatable practices, so converting portions of that work into reusable skills was a natural progression.
+
+The process also allowed me to think more carefully about what an agent needed to know before performing a task, what procedures it should follow, and what constituted acceptable completion of the work.
+
+## Learning Across BitVoices and HindSite
+
+Although BitVoices was where much of this exploration began, my work on HindSite also contributed significantly to the development of my thinking.
+
+HindSite presented its own challenges, particularly around application design and user experience. There were occasions when an agent's interpretation of a development task or GitHub issue didn't align with the direction I was taking the application. The implementation might satisfy a particular interpretation of the requirements while producing an outcome that differed from what I had envisioned.
+
+I encountered similar experiences while building BitVoices. Sometimes the differences involved architectural choices or implementation details. Other times, they involved how a feature should function or how users would interact with it.
+
+Another recurring issue across both projects was the tendency for agents to overengineer solutions. I would occasionally encounter implementations that introduced more complexity than the problem required. This might involve unnecessary abstractions, additional architectural layers, or elaborate implementations of functionality that could have been approached more simply.
+
+These experiences encouraged me to examine the relationship between how work is described, how agents interpret that work, and the resulting implementation. They also made me more conscious of the amount of context required for an agent to understand the broader direction of an application.
+
+I was discovering that defining requirements and establishing coding standards were only parts of a larger engineering process. Design intent, architectural context, implementation decisions, and verification all needed consideration. Even then, the appropriate approach could vary considerably depending on the nature and complexity of the work.
+
+I can't describe this period as a straightforward progression from one problem to another, with each resulting in a clearly defined solution. Much of what I've learned has come through experimentation, revisiting earlier decisions, and making adjustments as I gained experience. Some approaches have worked well, while others have needed modification or have been abandoned altogether.
+
+There has also been an ongoing tension between establishing sufficient engineering discipline and introducing unnecessary process. The purpose of developing these practices was to improve the quality and consistency of the work, but I also had to consider whether the processes themselves were becoming overly complicated.
+
+That remains an important consideration in how I approach agentic software development.
+
+## The Influence of Other Builders
+
+My thinking throughout this period hasn't been shaped exclusively by my own development experiences.
+
+Through the BIT Voices Podcast, I've had the opportunity to speak with builders who bring different technical backgrounds, experiences, and perspectives to the conversations. Hearing how other people approach problems, evaluate technologies, and think about software development has been valuable to my own learning.
+
+There have been conversations that introduced ideas I hadn't considered or provided perspectives that caused me to reconsider some of my assumptions. These interactions don't necessarily translate into an immediate change in how I develop software, but they contribute to the broader process of learning and understanding.
+
+I've also become increasingly aware of the value of participating in the developer community rather than approaching every challenge independently. Working through problems with others, exchanging ideas, and being exposed to different approaches can reveal possibilities that may not emerge from individual experimentation.
+
+These experiences have influenced how I think about the work I'm doing and, eventually, how I began considering its usefulness beyond my own projects.
+
+## How Builder Garage Began to Take Shape
+
+As I continued developing and refining engineering skills and workflows, I started considering how the individual pieces related to one another.
+
+Discovery, implementation, review, standards, and verification were activities I had been addressing through separate practices. However, they weren't entirely independent. The findings from discovery needed to inform implementation. The implementation needed to conform to established standards and architectural expectations. Reviews needed sufficient context to determine whether the work satisfied its requirements, and the results of those reviews needed to inform subsequent actions.
+
+I began exploring how these activities could operate as parts of a larger engineering system, with reusable components that could be introduced into different projects and extended as new needs emerged.
+
+That exploration eventually developed into what I'm calling Builder Garage.
+
+Builder Garage is an open-source initiative focused on developing reusable engineering skills, workflows, specialized agents, and supporting practices for agentic software development. Its purpose is to bring some of the engineering discipline and structure I've been exploring into a system that can be used and improved across projects.
+
+The current conceptual organization includes the Garage as the overarching system, a Workbench containing reusable engineering procedures, a Crew of specialized agents, Inspection for independent review and verification, and Shipping for the practices involved in delivering completed work.
+
+These areas reflect different responsibilities within the development process, but their relationships, boundaries, and implementations are still being explored.
+
+There are also broader questions that I haven't fully resolved, particularly around agent coordination, preserving context across engineering activities, determining appropriate levels of automation, and ensuring that verification is sufficiently independent of implementation.
+
+I expect the system to continue changing as these questions are investigated and as more of the ideas are tested through practical use.
+
+## Why I've Chosen Open Source
+
+As Builder Garage began taking shape, I started considering whether it should remain something I developed exclusively for my own use.
+
+I have several projects and responsibilities that require my attention, and I don't want the ongoing development of Builder Garage to become something that consumes all of my available time. That was one consideration in deciding to make it open source, although I'm aware that maintaining an open-source project can introduce significant responsibilities of its own.
+
+More importantly, I believe the questions I'm exploring have relevance to the broader developer community.
+
+AI is making software construction accessible to people with widely varying levels of engineering experience. Experienced developers are adapting their practices to work with increasingly capable agents, while newer builders can now create applications and systems that might previously have required a much larger team or more extensive technical knowledge.
+
+These capabilities create opportunities, but they also introduce challenges around understanding the systems being built, evaluating engineering decisions, and maintaining quality as applications become more complex.
+
+I don't believe those challenges are unique to my experience, nor do I believe the approaches I'm developing represent the only ways to address them.
+
+Making Builder Garage open source provides an opportunity for other engineers and builders to examine the work, contribute ideas, identify weaknesses, and participate in developing practices that may be useful across different projects and environments.
+
+I also want the discovery process itself to remain visible. The discussions, architectural decisions, experiments, revisions, and lessons learned are part of the work. Documenting them can provide context for why particular approaches were chosen and how they evolved.
+
+## Continuing the Exploration
+
+When I began building BitVoices with AI, I was primarily concerned with developing an application and maintaining the engineering quality I expected from my work. I hadn't anticipated that the experience would lead me into exploring reusable agent skills, engineering workflows, specialized agents, and the relationships among those activities.
+
+My work on HindSite, conversations through the BIT Voices Podcast, and continued experimentation with agentic development have expanded that exploration considerably.
+
+There are aspects of this work that I understand much better today than I did when I started, and there are others that I'm still trying to figure out. The technology continues to change, and my understanding of how best to incorporate it into software engineering continues to develop alongside it.
+
+One thing that hasn't changed is how I view my role as someone who builds software. Even when AI agents perform much of the coding, I'm still responsible for the ideas, design decisions, architectural direction, and evaluation of what gets produced. Writing code has always been one part of a much broader engineering activity.
+
+Builder Garage is where I'm beginning to bring together the practices, experiments, and ideas that have emerged from this experience. I intend to continue developing it publicly, learning from the process, and inviting other builders to participate as the work progresses.
+
+For anyone interested in following the development or contributing to the project, Builder Garage is available on GitHub:
+
+[https://github.com/bdonaldharris/builder-garage](https://github.com/bdonaldharris/builder-garage)
+
+**B Donald Harris**

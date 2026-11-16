@@ -164,6 +164,13 @@ under `public/images/essays/featured/`:
 featuredImage: "/images/essays/featured/my-essay.png"
 ```
 
+Optionally add `featuredImageAlt` with descriptive alt text for the featured
+image. If omitted, the image is rendered as decorative (`alt=""`).
+
+```yaml
+featuredImageAlt: "Description of the image."
+```
+
 A small compatibility map in `lib/essays.ts` supplies `featuredImage` values for
 older essays that predate the field. That map is migration support, not the
 preferred convention for new essays.

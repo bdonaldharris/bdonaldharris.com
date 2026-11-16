@@ -110,7 +110,7 @@ export default async function EssayArticlePage({ params }: Props) {
             <div className={styles.featuredImage}>
               <Image
                 src={entry.featuredImage}
-                alt=""
+                alt={entry.featuredImageAlt ?? ""}
                 fill
                 sizes="(max-width: 1040px) 100vw, 42vw"
                 priority
