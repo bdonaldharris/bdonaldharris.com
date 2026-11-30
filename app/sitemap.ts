@@ -19,7 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: route === "" ? 1 : 0.8,
     })),
     ...essays.map((entry) => ({
-      url: `https://bdonaldharris.com/essays/${entry.slug}`,
+      url:
+        entry.canonicalUrl ?? `https://bdonaldharris.com/essays/${entry.slug}`,
       lastModified: new Date(`${entry.updatedAt ?? entry.publishedAt}T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.7,
