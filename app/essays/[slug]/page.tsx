@@ -34,24 +34,56 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const url = `https://bdonaldharris.com/essays/${entry.slug}`;
+  const canonicalUrl = entry.canonicalUrl ?? url;
+  const description = entry.seoDescription ?? entry.description;
 
   return {
     title: entry.title,
-    description: entry.description,
+    description,
     keywords: entry.tags,
+    ...(entry.author ? { authors: [{ name: entry.author }] } : {}),
     alternates: {
-      canonical: entry.canonicalUrl ?? url,
+      canonical: canonicalUrl,
     },
     openGraph: {
       type: "article",
-      url,
+      url: canonicalUrl,
       title: entry.title,
-      description: entry.description,
+      description,
       publishedTime: entry.publishedAt,
       modifiedTime: entry.updatedAt,
       tags: entry.tags,
-      ...(entry.ogImage ? { images: [{ url: entry.ogImage }] } : {}),
+      ...(entry.author ? { authors: [entry.author] } : {}),
+      ...(entry.ogImage
+        ? {
+            images: [
+              {
+                url: entry.ogImage,
+                ...(entry.featuredImageAlt
+                  ? { alt: entry.featuredImageAlt }
+                  : {}),
+              },
+            ],
+          }
+        : {}),
     },
+    ...(entry.ogImage
+      ? {
+          twitter: {
+            card: "summary_large_image" as const,
+            title: entry.title,
+            description,
+            images: [
+              {
+                url: entry.ogImage,
+                ...(entry.featuredImageAlt
+                  ? { alt: entry.featuredImageAlt }
+                  : {}),
+              },
+            ],
+          },
+        }
+      : {}),
   };
 }
 
@@ -83,7 +115,9 @@ export default async function EssayArticlePage({ params }: Props) {
               <Link href="/essays">Essays</Link>
             </p>
             <h1 className={styles.articleTitle}>{entry.title}</h1>
-            <p className="writing-article-deck">{entry.description}</p>
+            <p className="writing-article-deck">
+              {entry.subtitle ?? entry.description}
+            </p>
             <div className="writing-entry-meta">
               <time dateTime={entry.publishedAt}>
                 {formatEssayDate(entry.publishedAt)}

@@ -115,6 +115,9 @@ Required fields:
 
 Optional fields:
 
+- `subtitle`
+- `author`
+- `seoDescription`
 - `updatedAt`
 - `featured`
 - `canonicalUrl`
@@ -125,6 +128,12 @@ Optional fields:
 - `series`
 - `ogImage`
 - `featuredImage`
+- `featuredImageAlt`
+
+`subtitle` is rendered below the essay title, while `description` remains the
+essay summary used by machine-readable feeds. `seoDescription`, when present,
+is used for the page description and social metadata; otherwise those use
+`description`. `author`, when present, is included in page and article metadata.
 
 The parser accepts quoted ISO dates and YAML dates, then normalizes them to
 `YYYY-MM-DD`.
@@ -199,6 +208,7 @@ essay slug list. The route:
 - dynamically imports `content/essays/<slug>.mdx`
 - renders title, description, publication date, calculated reading time, tags,
   and optional updated date
+- renders `subtitle` in place of `description` when one is provided
 - renders `featuredImage` when present
 - builds canonical and Open Graph metadata from frontmatter
 - shows the essay body as MDX

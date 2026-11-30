@@ -18,8 +18,11 @@ export type EssaySyndication = {
 
 export type EssayEntry = {
   title: string;
+  subtitle?: string;
+  author?: string;
   slug: string;
   description: string;
+  seoDescription?: string;
   /** ISO date string (YYYY-MM-DD). */
   publishedAt: string;
   status: EssayStatus;
@@ -138,8 +141,11 @@ function toEntry(
 
   return {
     title,
+    subtitle: optionalString(data.subtitle),
+    author: optionalString(data.author),
     slug,
     description,
+    seoDescription: optionalString(data.seoDescription),
     publishedAt,
     status: status as EssayStatus,
     tags,
