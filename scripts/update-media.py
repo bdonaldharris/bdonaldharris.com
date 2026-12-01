@@ -53,12 +53,12 @@ def read_feed(playlist_id: str, feed_file: Path | None) -> bytes:
         except HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
-                time.sleep(2 ** attempt)
-                    continue
-                if b"ytInitialData" in page or attempt == 2:
-                    return page
-                    time.sleep(2 ** attempt)
-                    raise AssertionError("unreachable")
+            time.sleep(2 ** attempt)
+            continue
+        if b"ytInitialData" in page or attempt == 2:
+            return page
+        time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
 
 
 def extract_entry(renderer: dict) -> tuple[str, str]:
