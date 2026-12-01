@@ -29,14 +29,14 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       YOUTUBE_PODCAST_PLAYLIST_ID: ${{ inputs.podcast_playlist_id || vars.YOUTUBE_PODCAST_PLAYLIST_ID }}
       YOUTUBE_RECENT_VIDEOS_PLAYLIST_ID: ${{ inputs.recent_videos_playlist_id || vars.YOUTUBE_RECENT_VIDEOS_PLAYLIST_ID }}
       YOUTUBE_SHORTS_PLAYLIST_ID: ${{ inputs.shorts_playlist_id || vars.YOUTUBE_SHORTS_PLAYLIST_ID }}
     steps:
       - name: Check out the site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Update generated Media content
         run: python3 scripts/update-media.py
