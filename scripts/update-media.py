@@ -9,6 +9,8 @@ import os
 import re
 from pathlib import Path
 import sys
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -40,8 +42,23 @@ def read_feed(playlist_id: str, feed_file: Path | None) -> bytes:
         page_url,
         headers={"User-Agent": "Mozilla/5.0 (compatible; bdonaldharris.com media updater)", "Accept-Language": "en-US,en;q=0.9"},
     )
-    with urlopen(request, timeout=30) as response:
-        return response.read()
+    # YouTube intermittently answers scheduled runs with a transient HTTP
+    # failure (429/5xx) or a playlist page missing its data block, which is
+    # what failed the Nov 23, 2026 run. Retry those a few times before
+    # giving up; the final attempt returns or raises exactly as before.
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=30) as response:
+                page = response.read()
+        except HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+                time.sleep(2 ** attempt)
+                    continue
+                if b"ytInitialData" in page or attempt == 2:
+                    return page
+                    time.sleep(2 ** attempt)
+                    raise AssertionError("unreachable")
 
 
 def extract_entry(renderer: dict) -> tuple[str, str]:
